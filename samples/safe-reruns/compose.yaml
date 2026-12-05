@@ -1,0 +1,12 @@
+services:
+  pgvector:
+    image: 'pgvector/pgvector:pg17'
+    environment:
+      - 'POSTGRES_DB=ingestion'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=ingestion'
+    labels:
+      # Spring Boot does not recognize the pgvector image as PostgreSQL by its name
+      - 'org.springframework.boot.service-connection=postgres'
+    ports:
+      - '5432'

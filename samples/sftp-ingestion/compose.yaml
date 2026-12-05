@@ -1,0 +1,23 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ingestion
+      POSTGRES_USER: ingestion
+      POSTGRES_PASSWORD: secret
+    ports:
+      - '127.0.0.1:${PGPORT:-55432}:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ingestion -d ingestion']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  sftp:
+    # This pinned OpenSSH image is amd64; ARM hosts need emulation.
+    image: atmoz/sftp:debian@sha256:9a561c7779ba254bc218c56be2525e626f6ab29f3dd46a20b5d51a5586189bc1
+    platform: linux/amd64
+    command: reader:password:1001
+    ports:
+      - '127.0.0.1:${SFTP_PORT:-2222}:22'
+    volumes:
+      - ./files:/home/reader/docs:ro
