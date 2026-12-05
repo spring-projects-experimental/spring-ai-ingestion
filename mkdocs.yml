@@ -1,0 +1,58 @@
+site_name: Spring AI Ingestion
+site_description: Document ingestion for Spring AI that you can run again and again
+repo_url: https://github.com/spring-projects-experimental/spring-ai-ingestion
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.path
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Overview: index.md
+  - How It Works: how-it-works.md
+  - Cleanup Modes: cleanup-modes.md
+  - Sources: sources.md
+  - JDBC State: jdbc-state.md
+  - Spring Integration: spring-integration.md
+  - Moving from Spring AI's ETL Pipeline: migration.md
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
