@@ -26,7 +26,7 @@
 	<packaging>pom</packaging>
 
 	<name>Spring AI Ingestion Parent</name>
-	<description>Document ingestion for Spring AI: re-runnable, observable, restart-safe</description>
+	<description>Document ingestion for Spring AI: re-runnable and restart-safe</description>
 
 	<licenses>
 		<license>
@@ -40,6 +40,7 @@
 		<module>spring-ai-ingestion</module>
 		<module>spring-ai-ingestion-markdown</module>
 		<module>spring-ai-ingestion-jdbc</module>
+		<module>spring-ai-ingestion-spring-integration</module>
 	</modules>
 
 	<developers>
@@ -79,7 +80,6 @@
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
 		<maven-source-plugin.version>3.4.0</maven-source-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
-		<flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
 		<maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
 		<spring-javaformat-maven-plugin.version>0.0.47</spring-javaformat-maven-plugin.version>
 	</properties>
@@ -119,6 +119,11 @@
 			<dependency>
 				<groupId>org.springframework.experimental.ai</groupId>
 				<artifactId>spring-ai-ingestion-jdbc</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.experimental.ai</groupId>
+				<artifactId>spring-ai-ingestion-spring-integration</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 			<dependency>
@@ -176,11 +181,6 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-javadoc-plugin</artifactId>
 					<version>${maven-javadoc-plugin.version}</version>
-				</plugin>
-				<plugin>
-					<groupId>org.codehaus.mojo</groupId>
-					<artifactId>flatten-maven-plugin</artifactId>
-					<version>${flatten-maven-plugin.version}</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>
@@ -418,46 +418,5 @@
 			</build>
 		</profile>
 	</profiles>
-
-	<repositories>
-		<repository>
-			<id>maven-central</id>
-			<url>https://repo.maven.apache.org/maven2</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
-		<repository>
-			<id>spring-snapshots</id>
-			<url>https://repo.spring.io/snapshot</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-		</repository>
-		<repository>
-			<id>spring-milestones</id>
-			<url>https://repo.spring.io/milestone</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
-	</repositories>
-
-	<pluginRepositories>
-		<pluginRepository>
-			<id>maven-central</id>
-			<url>https://repo.maven.apache.org/maven2</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</pluginRepository>
-		<pluginRepository>
-			<id>spring-snapshots</id>
-			<url>https://repo.spring.io/snapshot</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-		</pluginRepository>
-	</pluginRepositories>
 
 </project>
