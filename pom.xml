@@ -37,6 +37,7 @@
 
 	<modules>
 		<module>spring-ai-ingestion-bom</module>
+		<module>spring-ai-ingestion</module>
 	</modules>
 
 	<developers>
@@ -96,6 +97,17 @@
 				<version>${spring-ai.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.experimental.ai</groupId>
+				<artifactId>spring-ai-ingestion</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.experimental.ai</groupId>
+				<artifactId>spring-ai-ingestion</artifactId>
+				<version>${project.version}</version>
+				<type>test-jar</type>
 			</dependency>
 			<dependency>
 				<groupId>org.jspecify</groupId>
