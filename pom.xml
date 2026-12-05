@@ -39,6 +39,7 @@
 		<module>spring-ai-ingestion-bom</module>
 		<module>spring-ai-ingestion</module>
 		<module>spring-ai-ingestion-markdown</module>
+		<module>spring-ai-ingestion-jdbc</module>
 	</modules>
 
 	<developers>
@@ -113,6 +114,11 @@
 			<dependency>
 				<groupId>org.springframework.experimental.ai</groupId>
 				<artifactId>spring-ai-ingestion-markdown</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.experimental.ai</groupId>
+				<artifactId>spring-ai-ingestion-jdbc</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 			<dependency>

@@ -53,6 +53,11 @@
 				<artifactId>spring-ai-ingestion-markdown</artifactId>
 				<version>${project.version}</version>
 			</dependency>
+			<dependency>
+				<groupId>org.springframework.experimental.ai</groupId>
+				<artifactId>spring-ai-ingestion-jdbc</artifactId>
+				<version>${project.version}</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
